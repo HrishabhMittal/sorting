@@ -13,7 +13,8 @@ class value {
   public:
     int id;
     static void print_vec() {
-        if (!show_proc) return;
+        if (!show_proc)
+            return;
         std::cout << "\033[H\033[2J";
         int max = 0;
         for (const auto &i : vec) {
@@ -47,17 +48,12 @@ class value {
         }
         last_printed = out;
     }
-    value() : id(-1) {
-    }
+    value() : id(-1) {}
     explicit value(int id) : id(id) {}
 
-    value(const value &other) : id(other.id) {
-        print_vec();
-    }
+    value(const value &other) : id(other.id) { print_vec(); }
 
-    value(value &&other) noexcept : id(other.id) {
-        print_vec();
-    }
+    value(value &&other) noexcept : id(other.id) { print_vec(); }
 
     value &operator=(const value &other) {
         id = other.id;
